@@ -1,0 +1,352 @@
+/** Layout de cada seção — Grid para seção, Flex para componente interno. */
+
+section {
+  padding-block: var(--sp-24);
+}
+
+/* ===== Hero ===== */
+.hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 100dvh;
+  padding-block: var(--sp-16) var(--sp-16);
+  overflow: hidden;
+}
+
+/* Hero-capa ancora o lockup no canto superior esquerdo, não embaixo/centralizado — precisa
+   sobrescrever align-items (base .hero usa flex-end) e ganhar respiro no topo pra limpar o
+   header fixo (transparente aqui, sem box-shadow, mas ainda ocupa espaço visual). */
+.hero--capa {
+  align-items: flex-start;
+  padding-top: calc(var(--sp-32) + var(--sp-8));
+}
+
+.hero__figura {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-base);
+}
+
+.hero__figura img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero__figura-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero__véu {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, var(--cor-preto-fundo) 8%, rgba(11, 10, 9, 0.35) 55%, rgba(11, 10, 9, 0.15) 100%);
+}
+
+/* Hero-capa põe o lockup no canto superior esquerdo (pedido do usuário em 12/08/2026, fora da área
+   da panela/carne) — escurece mais forte esse canto e alivia em direção ao canto oposto, onde a
+   comida do vídeo/foto precisa continuar visível e nítida. */
+.hero--capa .hero__véu {
+  background: linear-gradient(135deg, rgba(11, 10, 9, 0.8) 0%, rgba(11, 10, 9, 0.45) 32%, rgba(11, 10, 9, 0.15) 65%);
+}
+
+.hero__conteudo {
+  position: relative;
+  z-index: var(--z-elevado);
+  /* Sem max-width aqui: herdar max-width + margin-inline:auto de .container ao mesmo tempo
+     recentralizava essa caixa (mais estreita) dentro da página inteira, desalinhando a
+     esquerda das outras seções. O limite de largura do título fica no h1 (abaixo), que por
+     ser um bloco comum (margin:0) não recentraliza nada — só limita a largura do texto. */
+}
+
+.hero__kicker {
+  display: inline-block;
+  margin-bottom: var(--sp-3);
+  /* Fundo transparente, de propósito — o kicker fica sobre a tábua de madeira clara da foto,
+     então letra preta sólida já garante contraste sem precisar de etiqueta atrás. */
+  color: var(--cor-preto-puro);
+  font-size: var(--fs-body-lg);
+}
+
+.hero__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-4);
+  margin-top: var(--sp-8);
+}
+
+.hero__scroll-cue {
+  position: absolute;
+  bottom: var(--sp-8);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: var(--z-elevado);
+  width: 1px;
+  height: var(--sp-12);
+  background: linear-gradient(180deg, var(--cor-texto-claro), transparent);
+}
+
+/* ===== Título de seção ===== */
+.secao__cabecalho {
+  max-width: var(--largura-leitura);
+  margin-bottom: var(--sp-12);
+}
+
+.secao__kicker {
+  display: block;
+  margin-bottom: var(--sp-3);
+}
+
+/* ===== Destaques ===== */
+.grade-destaques {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--sp-6);
+}
+
+@media (min-width: 768px) {
+  .grade-destaques { grid-template-columns: repeat(4, 1fr); }
+}
+
+.secao-destaques__rodape {
+  margin-top: var(--sp-12);
+  text-align: center;
+}
+
+/* ===== Bar ===== */
+.secao-bar {
+  position: relative;
+  background: var(--cor-preto-fundo-elevado);
+}
+
+.secao-bar::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 6px;
+  background: linear-gradient(90deg, transparent, var(--cor-tijolo), transparent);
+  opacity: 0.35;
+}
+
+.grade-bar {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-4);
+}
+
+@media (min-width: 768px) {
+  .grade-bar {
+    grid-template-columns: 1.6fr 1fr;
+    grid-template-rows: repeat(2, 16rem);
+  }
+
+  .grade-bar > :first-child {
+    grid-row: 1 / 3;
+  }
+}
+
+/* ===== Onde fica =====
+   Texto (título, endereço, horário, CTA) primeiro, centralizado, largura cheia — depois
+   foto e mapa lado a lado como um par: mesma altura um do outro (não da coluna de texto),
+   o que é justamente o que mantém o corte da foto razoável (a altura vem da proporção
+   16:9 do mapa, não de uma coluna de texto alta). */
+.secao-onde-fica__intro {
+  max-width: 36rem;
+  margin-inline: auto;
+  margin-bottom: var(--sp-12);
+  text-align: center;
+}
+
+.secao-onde-fica__intro .secao-onde-fica__lista {
+  align-items: center; /* a lista é flex-direction:column — center no eixo cruzado, não no principal */
+}
+
+.secao-onde-fica__grade {
+  display: grid;
+  gap: var(--sp-8);
+  align-items: stretch; /* figura e mapa terminam juntos — mesma altura, um do outro */
+}
+
+.secao-onde-fica__grade > * {
+  min-width: 0; /* mesmo caso do .card-prato: o iframe do Google Maps tem uma largura
+                   intrínseca padrão que, sem isso, empurra a coluna pra fora da grade em
+                   telas médias (~768px) — vazava a página horizontalmente */
+}
+
+@media (min-width: 700px) {
+  .secao-onde-fica__grade {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.secao-onde-fica__figura {
+  aspect-ratio: 3 / 2; /* só define altura própria em 1 coluna (mobile) — acima de 700px, height:100% manda */
+  overflow: hidden;
+  border-radius: var(--raio-card);
+}
+
+@media (min-width: 700px) {
+  .secao-onde-fica__figura {
+    aspect-ratio: auto;
+    height: 100%;
+  }
+}
+
+.secao-onde-fica__figura img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 30% center; /* mantém a árvore e a entrada visíveis em vez de cortar centralizado */
+}
+
+.secao-onde-fica__lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  margin-block: var(--sp-6);
+  font-family: var(--fonte-utilitaria);
+  font-size: var(--fs-caption);
+  color: var(--cor-texto-claro-suave);
+}
+
+.mapa-embutido {
+  width: 100%; /* sem isso, align-items:stretch (altura) brigava com aspect-ratio e o navegador
+                  derivava a largura a partir da altura esticada — passava da coluna e vazava a
+                  página em telas médias. Com width:100% explícito, a altura é que vem da largura. */
+  aspect-ratio: 16 / 9; /* essa proporção passou a definir a altura da linha inteira (figura + mapa) a partir de 700px */
+  border-radius: var(--raio-card);
+  overflow: hidden;
+  background: var(--cor-preto-fundo-elevado);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mapa-embutido iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* ===== Cardápio — cartões de categoria (link pro cardápio.html filtrado) ===== */
+.grade-categorias {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-6);
+}
+
+@media (min-width: 768px) {
+  .grade-categorias {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ===== Ambiente & eventos (secao-clara) ===== */
+.grade-ambiente-eventos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--sp-4);
+}
+
+@media (min-width: 768px) {
+  .grade-ambiente-eventos {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ===== Depoimentos ===== */
+.grade-depoimentos {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-6);
+}
+
+@media (min-width: 768px) {
+  .grade-depoimentos {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ===== Rodapé ===== */
+.rodape {
+  padding-block: var(--sp-16) var(--sp-8);
+  background: var(--cor-preto-fundo-elevado);
+  font-family: var(--fonte-utilitaria);
+  font-size: var(--fs-caption);
+}
+
+.rodape__grade {
+  display: grid;
+  gap: var(--sp-8);
+  margin-bottom: var(--sp-12);
+}
+
+@media (min-width: 768px) {
+  .rodape__grade {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.rodape__coluna h2 {
+  font-family: var(--fonte-utilitaria);
+  font-size: var(--fs-caption);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--cor-texto-claro-suave);
+  margin-bottom: var(--sp-3);
+}
+
+.rodape__coluna ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.rodape__base {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding-top: var(--sp-6);
+  border-top: 1px solid rgba(244, 237, 225, 0.12);
+  color: var(--cor-texto-claro-suave);
+}
+
+.rodape__credito {
+  color: var(--cor-dourado-credito);
+}
+
+.rodape__credito a {
+  color: inherit;
+}
+
+/* ===== Página de cardápio (cardapio.html) ===== */
+.cardapio-cabecalho {
+  padding-block: calc(var(--sp-24) + var(--sp-8)) var(--sp-8);
+}
+
+.cardapio-conteudo {
+  padding-bottom: var(--sp-32);
+}
+
+.pagina-cardapio {
+  padding: var(--sp-4) var(--sp-2);
+  margin-bottom: var(--sp-16);
+}
+
+.pagina-cardapio__lista {
+  padding: var(--sp-2) var(--sp-6) var(--sp-8);
+}
+
+.pagina-cardapio__vazio {
+  padding: var(--sp-16) var(--sp-6);
+  text-align: center;
+  font-family: var(--fonte-utilitaria);
+  color: var(--cor-texto-escuro-suave);
+}

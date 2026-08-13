@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bajas Restaurante & Bar — restaurante porém bar em Mococa/SP</title>
+  <meta name="description"
+    content="Bajas Restaurante & Bar, em Mococa/SP: cozinha contemporânea de influência italiana, churrasco de carnes nobres e coquetelaria autoral. É restaurante porém bar.">
+  <link rel="canonical" href="https://bajas.com.br/">
+
+  <!-- Open Graph / Twitter — imagem é a foto 01, única com origem confirmada -->
+  <meta property="og:type" content="restaurant">
+  <meta property="og:title" content="Bajas Restaurante & Bar">
+  <meta property="og:description" content="É restaurante porém bar. Mococa/SP.">
+  <meta property="og:image" content="https://bajas.com.br/imagens/google-maps/01_do-proprietario.jpg">
+  <meta property="og:url" content="https://bajas.com.br/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bajas Restaurante & Bar">
+  <meta name="twitter:image" content="https://bajas.com.br/imagens/google-maps/01_do-proprietario.jpg">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600&family=Piazzolla:wght@400&family=Special+Elite&family=Courier+Prime:ital@0;1&display=swap"
+    rel="stylesheet">
+
+  <link rel="preload" as="image" href="imagens/google-maps/01_do-proprietario.jpg" fetchpriority="high">
+  <link rel="preload" as="image" href="imagens/logo-bajas.png">
+
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/secoes.css">
+  <link rel="stylesheet" href="css/responsivo.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Bajas Restaurante & Bar",
+    "image": "https://bajas.com.br/imagens/google-maps/01_do-proprietario.jpg",
+    "url": "https://bajas.com.br/",
+    "telephone": "+5519996081229",
+    "priceRange": "R$80-R$200",
+    "servesCuisine": ["Contemporânea", "Italiana", "Churrasco", "Frutos do mar"],
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Alameda Marina Lerro Barretto, 92 - Terras de Santa Marina",
+      "addressLocality": "Mococa",
+      "addressRegion": "SP",
+      "postalCode": "13737-052",
+      "addressCountry": "BR"
+    },
+    "menu": "https://bajas.com.br/cardapio.html",
+    "sameAs": ["https://www.instagram.com/gastrobajas/"]
+  }
+  </script>
+  <!-- openingHoursSpecification fica de fora de propósito: só temos o horário de abertura do almoço confirmado,
+       não os horários de fechamento — publicar um horário de fechamento chutado manda cliente embora ou
+       deixa gente esperando na porta fechada. Ver {{FALTA}} em js/dados/restaurante.js. -->
+</head>
+
+<body>
+  <noscript>
+    <style>
+      .js-revela-inicial {
+        opacity: 1 !important;
+      }
+    </style>
+  </noscript>
+  <a class="pular-para-conteudo" href="#conteudo-principal">pular para o conteúdo</a>
+
+  <header class="header">
+    <div class="container header__conteudo">
+      <a href="#topo" class="header__logo">
+        <img src="imagens/logo-bajas.png" width="1311" height="569" alt="Bajas" fetchpriority="high" decoding="async">
+      </a>
+
+      <nav class="header__nav" aria-label="Navegação principal">
+        <a href="#sobre">sobre</a>
+        <a href="#cardapio">cardápio</a>
+        <a href="#bar">bar</a>
+        <a href="#ambiente">ambiente</a>
+        <a href="#onde-fica">onde fica</a>
+        <a class="botao" data-whatsapp-href href="#" target="_blank" rel="noopener">chamar no whatsapp</a>
+      </nav>
+
+      <button class="header__toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-mobile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <nav class="menu-mobile" id="menu-mobile" data-aberto="false" aria-label="Navegação mobile">
+    <button class="menu-mobile__fechar" aria-label="Fechar menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+        aria-hidden="true">
+        <line x1="4" y1="4" x2="20" y2="20"></line>
+        <line x1="20" y1="4" x2="4" y2="20"></line>
+      </svg>
+    </button>
+    <a href="#sobre">sobre</a>
+    <a href="#cardapio">cardápio</a>
+    <a href="#bar">bar</a>
+    <a href="#ambiente">ambiente</a>
+    <a href="#onde-fica">onde fica</a>
+    <a data-whatsapp-href href="#" target="_blank" rel="noopener">chamar no whatsapp</a>
+  </nav>
+
+  <main id="conteudo-principal">
+    <section class="hero hero--capa" id="topo">
+      <div class="hero__figura">
+        <img src="imagens/google-maps/01_do-proprietario.jpg" width="1600" height="900"
+          alt="Tábua com fatias de carne assada, pão artesanal e farofa dourada em mini panela de ferro, sobre mesa de madeira escura"
+          fetchpriority="high" decoding="async">
+        <!-- Sobrepõe a foto estática: vídeo em loop do mesmo prato. A foto acima continua
+             servindo de pôster até o vídeo começar a tocar e como fallback se JS estiver
+             desligado, sem suporte a <video> ou com prefers-reduced-motion ativado (nesses
+             casos main.js nunca chama .play() e o vídeo fica sem carregar, preload="none"). -->
+        <video class="hero__figura-video" id="videoHeroFrames" muted loop playsinline preload="none" aria-hidden="true">
+          <source src="imagens/frames/Pot_pouring_farofa_on_steak_202608120142.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="hero__véu" aria-hidden="true"></div>
+
+      <div class="container hero__conteudo">
+        <span class="kicker hero__kicker js-revela-inicial" data-hero-kicker>é restaurante porém bar</span>
+        <h1 class="hero__wordmark js-revela-inicial" data-hero-titulo>
+          <img src="imagens/logo-bajas.png" width="1311" height="569" alt="Bajas" fetchpriority="high" decoding="async">
+        </h1>
+        <p class="hero__subtitulo js-revela-inicial">restaurante &amp; bar</p>
+        <div class="hero__acoes js-revela-inicial" data-hero-acoes>
+          <a class="botao" data-whatsapp-href href="#" target="_blank" rel="noopener">chamar no whatsapp</a>
+          <a class="botao botao--fantasma" href="cardapio.html">ver cardápio completo</a>
+        </div>
+      </div>
+      <div class="hero__scroll-cue" aria-hidden="true"></div>
+    </section>
+
+    <section class="bloco-cor-cheia" id="sobre" aria-labelledby="titulo-sobre">
+      <div class="container bloco-cor-cheia__grade">
+        <div data-revelar>
+          <span class="kicker">é restaurante porém bar</span>
+          <h2 id="titulo-sobre">cozinha com alma, copo na mão</h2>
+          <p>cozinha contemporânea com pé na itália — risoto, massa fresca, burrata — ao lado de carnes nobres na
+            brasa e frutos do mar. e tem bar de verdade: gin, vodka, whiskey, cachaça e rum, tudo em carta autoral.
+          </p>
+          <a class="bloco-cor-cheia__link" href="cardapio.html">conhecer o cardápio inteiro →</a>
+        </div>
+
+        <div class="colagem-cruz" data-revelar>
+          <figure class="colagem-cruz__item colagem-cruz__item--norte">
+            <img src="imagens/instagram/08_risoto-1.jpg" width="1080" height="1350"
+              alt="Risoto cremoso com camarões grelhados" loading="lazy" decoding="async">
+          </figure>
+          <figure class="colagem-cruz__item colagem-cruz__item--oeste">
+            <img src="imagens/instagram/07_burrata-caprese.webp" width="1440" height="1800"
+              alt="Burrata fresca com tomates confit e manjericão" loading="lazy" decoding="async">
+          </figure>
+          <figure class="colagem-cruz__item colagem-cruz__item--leste">
+            <img src="imagens/instagram/16_carpaccio.jpg" width="1080" height="1350"
+              alt="Carpaccio de carne bovina com rúcula, alcaparras e parmesão" loading="lazy" decoding="async">
+          </figure>
+          <figure class="colagem-cruz__item colagem-cruz__item--sul">
+            <img src="imagens/instagram/10_camarao-copa-1.webp" width="1440" height="1800"
+              alt="Camarões empanados servidos sobre risoto" loading="lazy" decoding="async">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="cardapio" aria-labelledby="titulo-cardapio">
+      <div class="container">
+        <header class="secao__cabecalho" data-revelar>
+          <span class="kicker secao__kicker">não à toa risoto começa com riso</span>
+          <h2 id="titulo-cardapio">O cardápio</h2>
+          <p>entradas que não deixam saída, risotos, carnes na brasa, massas, camarão, feijuca e sobremesa — mais a
+            carta de drinks mais comentada da cidade. escolhe uma categoria ou vê tudo de uma vez.</p>
+        </header>
+
+        <div class="grade-categorias">
+          <a class="cartao-categoria" href="cardapio.html?categoria=entradas" data-revelar>
+            <div class="cartao-categoria__figura">
+              <img src="imagens/instagram/16_carpaccio.jpg" width="1080" height="1350"
+                alt="Carpaccio de carne bovina, uma das entradas do Bajas" loading="lazy" decoding="async">
+            </div>
+            <div>
+              <span class="cartao-categoria__nome">entradas</span>
+              <span class="cartao-categoria__link">que não deixam saída →</span>
+            </div>
+          </a>
+
+          <a class="cartao-categoria" href="cardapio.html?categoria=carnes" data-revelar>
+            <div class="cartao-categoria__figura">
+              <img src="imagens/google-maps/01_do-proprietario.jpg" width="1600" height="900"
+                alt="Fralda fatiada ao ponto sobre tábua de servir" loading="lazy" decoding="async">
+            </div>
+            <div>
+              <span class="cartao-categoria__nome">carnes</span>
+              <span class="cartao-categoria__link">as quatro estações da carne →</span>
+            </div>
+          </a>
+
+          <a class="cartao-categoria" href="cardapio.html?categoria=cocktails" data-revelar>
+            <div class="cartao-categoria__figura" data-origem-confirmada="false">
+              <img src="imagens/google-maps/12_negroni-origemincerta.jpg" width="1600" height="900"
+                alt="Negroni sendo servido em copo baixo com gelo, garrafa de Campari e laranjas ao lado"
+                loading="lazy" decoding="async">
+            </div>
+            <div>
+              <span class="cartao-categoria__nome">drinks</span>
+              <span class="cartao-categoria__link">carta de cocktails →</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="destaques" aria-labelledby="titulo-destaques">
+      <div class="container">
+        <header class="secao__cabecalho" data-revelar>
+          <span class="kicker secao__kicker">camarão que dorme o bajas leva</span>
+          <h2 id="titulo-destaques">Destaques da casa</h2>
+        </header>
+
+        <div class="grade-destaques" data-grade-destaques>
+          <!-- renderizado por js/main.js a partir de js/dados/cardapio.js -->
+        </div>
+
+        <div class="secao-destaques__rodape">
+          <a class="botao botao--fantasma" href="cardapio.html">ver o cardápio inteiro →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="faixa-vermelha" aria-labelledby="titulo-drinks">
+      <div class="container faixa-vermelha__conteudo" data-revelar>
+        <span class="kicker">doses — umas doses de coragem líquida</span>
+        <h2 id="titulo-drinks">Coquetelaria autoral</h2>
+        <p>gin, vodka, whiskey, cachaça, rum e spritz — e "drinks" é a palavra mais repetida nas avaliações do Bajas
+          no Google. não é coincidência.</p>
+        <a class="botao botao--fantasma" href="cardapio.html?categoria=cocktails">ver a carta de drinks →</a>
+      </div>
+    </section>
+
+    <section class="secao-bar" id="bar" aria-labelledby="titulo-bar">
+      <div class="container">
+        <header class="secao__cabecalho" data-revelar>
+          <span class="kicker secao__kicker">no balcão</span>
+          <h2 id="titulo-bar">O bar</h2>
+        </header>
+
+        <div class="grade-bar" data-grade-bar>
+          <!-- renderizado por js/main.js a partir de js/dados/restaurante.js (Bajas.imagens.bar) -->
+        </div>
+      </div>
+    </section>
+
+    <section class="secao-clara" id="ambiente" aria-labelledby="titulo-ambiente">
+      <div class="container">
+        <header class="secao__cabecalho" data-revelar>
+          <span class="kicker secao__kicker">tijolo, planta e madeira de verdade</span>
+          <h2 id="titulo-ambiente">Ambiente</h2>
+          <p>parede viva que sobe até o teto, adega iluminada de propósito e mesa de madeira maciça com borda que
+            ninguém lixou até ficar reta. não é decoração, é onde a gente também janta.</p>
+        </header>
+
+        <div class="grade-ambiente-eventos" data-grade-ambiente>
+          <!-- renderizado por js/main.js (renderizarAmbiente), a partir de Bajas.imagens.ambiente -->
+        </div>
+      </div>
+    </section>
+
+    <section class="secao-clara" id="depoimentos" aria-labelledby="titulo-depoimentos">
+      <div class="container">
+        <header class="secao__cabecalho" data-revelar>
+          <span class="selo-avaliacao"><span class="selo-avaliacao__estrela">★</span> 4,8 no Google · 252
+            avaliações</span>
+          <h2 id="titulo-depoimentos">O que dizem da gente</h2>
+        </header>
+
+        <div class="grade-depoimentos" data-grade-depoimentos>
+          <!-- renderizado por js/main.js a partir de js/dados/restaurante.js (Bajas.depoimentos) -->
+        </div>
+      </div>
+    </section>
+
+    <section class="secao-onde-fica" id="onde-fica" aria-labelledby="titulo-onde-fica">
+      <div class="container">
+        <header class="secao-onde-fica__intro" data-revelar>
+          <span class="kicker secao__kicker">terras de santa marina</span>
+          <h2 id="titulo-onde-fica">Onde fica</h2>
+
+          <div class="endereco-copiavel">
+            <span data-endereco-texto>Alameda Marina Lerro Barretto, 92 - Terras de Santa Marina, Mococa/SP,
+              13737-052</span>
+            <button class="endereco-copiavel__botao" data-copiar-endereco aria-label="Copiar endereço">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="12" height="12" rx="1"></rect>
+                <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+              </svg>
+            </button>
+          </div>
+
+          <ul class="secao-onde-fica__lista">
+            <li data-horario-almoco></li>
+            <li data-horario-jantar></li>
+            <li data-horario-fechado></li>
+            <li data-horario-nota></li>
+          </ul>
+
+          <a class="botao" data-maps-href href="#" target="_blank" rel="noopener">traçar rota →</a>
+        </header>
+
+        <div class="secao-onde-fica__grade">
+          <figure class="secao-onde-fica__figura" data-revelar data-figura-fachada>
+            <!-- renderizado por js/main.js (renderizarFachadaOndeFica), a partir de Bajas.imagens.fachada —
+                 mesma foto/dado da galeria de Ambiente, sem duplicar valores no HTML -->
+          </figure>
+          <div class="mapa-embutido" data-mapa-embutido data-revelar>
+            <!-- iframe do Google Maps inserido por js/main.js (mesmo endereço de js/dados/restaurante.js) -->
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <p class="rodape__tagline" data-revelar>é restaurante<br>porém bar.</p>
+
+      <div class="rodape__grade">
+        <div class="rodape__coluna">
+          <h2>horário</h2>
+          <ul>
+            <li data-horario-almoco></li>
+            <li data-horario-jantar></li>
+            <li data-horario-fechado></li>
+            <li data-horario-nota></li>
+          </ul>
+        </div>
+        <div class="rodape__coluna">
+          <h2>contato</h2>
+          <ul>
+            <li><a data-telefone-href href="#"><span data-telefone-texto></span></a></li>
+            <li><a data-whatsapp-href href="#" target="_blank" rel="noopener">whatsapp</a></li>
+            <li><a data-instagram-href href="#" target="_blank" rel="noopener"></a></li>
+          </ul>
+        </div>
+        <div class="rodape__coluna">
+          <h2>endereço</h2>
+          <p data-endereco-texto></p>
+        </div>
+        <div class="rodape__coluna">
+          <h2>cardápio</h2>
+          <ul>
+            <li><a href="cardapio.html">cardápio completo</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="rodape__base">
+        <span>© 2026 Bajas Restaurante & Bar
+          <span class="rodape__credito">· Website por NSG Agency – Thiago Gro | Contato: <a
+              href="mailto:AgencyNSG@gmail.com">AgencyNSG@gmail.com</a></span>
+        </span>
+        <span data-cnpj></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/dados/restaurante.js" defer></script>
+  <script src="js/dados/cardapio.js" defer></script>
+  <script src="js/motion.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/menu-mobile.js" defer></script>
+</body>
+
+</html>

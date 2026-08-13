@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Monograma simplificado de propósito para o ícone de aba (o logo real, imagens/logo-bajas.png,
+       é um script cursivo ilegível em 16-32px) — não precisa virar vetor do logo real. Fill = mesmo
+       tom cream do resto da marca (--cor-texto-claro, #f4ede1), não --cor-logo-petroleo. -->
+  <rect width="32" height="32" rx="4" fill="#0b0a09"/>
+  <text x="16" y="23" font-family="Georgia, 'Times New Roman', serif" font-size="20"
+        font-style="italic" font-weight="700" text-anchor="middle" fill="#f4ede1">B</text>
+</svg>

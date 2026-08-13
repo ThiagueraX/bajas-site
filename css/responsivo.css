@@ -1,0 +1,47 @@
+/**
+ * Ajustes finos por breakpoint que não cabem naturalmente dentro do componente/seção
+ * (a maioria dos componentes já tem seu próprio min-width media query ao lado da regra base).
+ */
+
+/* Telas muito pequenas (ex.: 320–374px) — grade de destaques vira 1 coluna pra não espremer preço/nome */
+@media (max-width: 374px) {
+  .grade-destaques {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Celular em paisagem: hero de 100dvh fica alto demais e empurra o CTA pra fora da tela */
+@media (max-height: 480px) and (orientation: landscape) {
+  .hero {
+    min-height: auto;
+    padding-block: var(--sp-24) var(--sp-8);
+  }
+}
+
+/* Telas grandes: trava o container um pouco mais cedo pra linha de texto não esticar demais */
+@media (min-width: 1440px) {
+  .container {
+    width: min(100% - 2 * var(--sp-16), var(--largura-conteudo));
+  }
+}
+
+/* Impressão do cardápio: tira fundo escuro, hero e motion, deixa só a "página" legível no papel de verdade */
+@media print {
+  .header,
+  .hero__scroll-cue,
+  .rodape,
+  .filtros-categoria {
+    display: none;
+  }
+
+  body {
+    background: var(--cor-papel);
+    color: var(--cor-texto-escuro);
+  }
+
+  .pagina-cardapio {
+    box-shadow: none;
+    transform: none;
+    break-inside: avoid;
+  }
+}

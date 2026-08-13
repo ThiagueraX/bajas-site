@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cardápio completo — Bajas Restaurante & Bar, Mococa/SP</title>
+  <meta name="description" content="Cardápio completo do Bajas Restaurante & Bar em Mococa/SP: entradas, saladas, risotos, carnes, massas, drinks autorais e adega. Preço e gramatura de cada prato.">
+  <link rel="canonical" href="https://bajas.com.br/cardapio.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Cardápio — Bajas Restaurante & Bar">
+  <meta property="og:description" content="Entradas, risotos, carnes, massas e coquetelaria autoral. Preço e gramatura de cada prato.">
+  <meta property="og:image" content="https://bajas.com.br/imagens/google-maps/01_do-proprietario.jpg">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600&family=Piazzolla:wght@400&family=Special+Elite&family=Courier+Prime:ital@0;1&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/secoes.css">
+  <link rel="stylesheet" href="css/responsivo.css">
+  <!-- JSON-LD do cardápio (schema.org Menu) é injetado por js/cardapio.js, gerado a partir dos
+       mesmos dados renderizados na página — não existe uma segunda cópia do cardápio pra desalinhar. -->
+</head>
+<body>
+  <a class="pular-para-conteudo" href="#conteudo-principal">pular para o conteúdo</a>
+
+  <header class="header header--solido">
+    <div class="container header__conteudo">
+      <a href="index.html" class="header__logo">
+        <img src="imagens/logo-bajas.png" width="1311" height="569" alt="Bajas" decoding="async">
+      </a>
+      <nav class="header__nav" aria-label="Navegação principal">
+        <a href="index.html">início</a>
+        <a href="index.html#ambiente">ambiente</a>
+        <a href="index.html#onde-fica">onde fica</a>
+        <a class="botao" data-whatsapp-href href="#" target="_blank" rel="noopener">chamar no whatsapp</a>
+      </nav>
+      <button class="header__toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-mobile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <nav class="menu-mobile" id="menu-mobile" data-aberto="false" aria-label="Navegação mobile">
+    <button class="menu-mobile__fechar" aria-label="Fechar menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <line x1="4" y1="4" x2="20" y2="20"></line>
+        <line x1="20" y1="4" x2="4" y2="20"></line>
+      </svg>
+    </button>
+    <a href="index.html">início</a>
+    <a href="index.html#ambiente">ambiente</a>
+    <a href="index.html#onde-fica">onde fica</a>
+    <a data-whatsapp-href href="#" target="_blank" rel="noopener">chamar no whatsapp</a>
+  </nav>
+
+  <main id="conteudo-principal">
+    <header class="cardapio-cabecalho">
+      <div class="container">
+        <span class="kicker secao__kicker">bajas restaurante &amp; bar</span>
+        <h1>Cardápio</h1>
+        <p>tudo que sai da nossa cozinha e do nosso bar, com o preço e a gramatura de cada prato. sem letrinha miúda escondida.</p>
+
+        <nav class="filtros-categoria" data-filtros-categoria aria-label="Filtrar cardápio por categoria">
+          <!-- botões renderizados por js/cardapio.js a partir de js/dados/cardapio.js -->
+        </nav>
+      </div>
+    </header>
+
+    <div class="container cardapio-conteudo">
+      <div data-cardapio-conteudo>
+        <!-- renderizado por js/cardapio.js -->
+      </div>
+      <p class="pagina-cardapio__vazio" data-cardapio-vazio hidden>nenhum item nessa categoria — tenta "tudo" aí em cima.</p>
+    </div>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <p class="rodape__tagline">é restaurante<br>porém bar.</p>
+
+      <div class="rodape__grade">
+        <div class="rodape__coluna">
+          <h2>horário</h2>
+          <ul>
+            <li data-horario-almoco></li>
+            <li data-horario-jantar></li>
+            <li data-horario-fechado></li>
+            <li data-horario-nota></li>
+          </ul>
+        </div>
+        <div class="rodape__coluna">
+          <h2>contato</h2>
+          <ul>
+            <li><a data-telefone-href href="#"><span data-telefone-texto></span></a></li>
+            <li><a data-whatsapp-href href="#" target="_blank" rel="noopener">whatsapp</a></li>
+            <li><a data-instagram-href href="#" target="_blank" rel="noopener"></a></li>
+          </ul>
+        </div>
+        <div class="rodape__coluna">
+          <h2>endereço</h2>
+          <p data-endereco-texto></p>
+        </div>
+        <div class="rodape__coluna">
+          <h2>site</h2>
+          <ul>
+            <li><a href="index.html">início</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="rodape__base">
+        <span>© 2026 Bajas Restaurante & Bar
+          <span class="rodape__credito">· Website por NSG Agency – Thiago Gro | Contato: <a href="mailto:AgencyNSG@gmail.com">AgencyNSG@gmail.com</a></span>
+        </span>
+        <span data-cnpj></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/dados/restaurante.js" defer></script>
+  <script src="js/dados/cardapio.js" defer></script>
+  <script src="js/motion.js" defer></script>
+  <!-- main.js roda aqui só pelo popularContato()/header/menu que o rodapé e o header também usam
+       nesta página; renderizarDestaques()/renderizarBar()/renderizarDepoimentos() saem de graça
+       (checam o seletor e voltam, nenhum existe em cardapio.html). -->
+  <script src="js/main.js" defer></script>
+  <script src="js/cardapio.js" defer></script>
+  <script src="js/menu-mobile.js" defer></script>
+</body>
+</html>

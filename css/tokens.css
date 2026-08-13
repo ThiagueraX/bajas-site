@@ -1,0 +1,93 @@
+/**
+ * Tokens do Bajas — toda cor, espaçamento, tipografia e sombra do site vem daqui.
+ * Cores amostradas pixel a pixel das fotos reais do restaurante (ver conversa de design).
+ * Nunca escreva um hex ou um valor de espaçamento solto fora deste arquivo.
+ */
+:root {
+  /* ===== Cor — origem declarada ===== */
+  --cor-preto-fundo: #0b0a09;       /* tábua-hero, imagens/google-maps/01_do-proprietario.jpg */
+  --cor-preto-fundo-elevado: #16130f; /* um degrau acima do fundo, pra cards/header sólido */
+  --cor-tijolo: #c79a85;             /* fachada + salão, fotos 02/06 (origem não confirmada, uso textural) */
+  --cor-verde-parede: #4d6e5b;       /* jardim vertical do salão, foto 06 */
+  --cor-verde-parede-escuro: #253415;
+  --cor-papel: #fff3dd;              /* cardápio impresso, foto 03 */
+  --cor-papel-sombra: #e9d9b8;
+  --cor-vermelho-maquina: #e7263c;   /* vermelho real amostrado do cardápio impresso — mantido como referência de marca; nenhum componente usa ele puro em texto/fundo pequeno (falha AA, 4.03:1 — ver --cor-vermelho-vinho e --cor-vermelho-acento abaixo) */
+  --cor-vermelho-vinho: #4b020d;     /* borda da tábua-hero — usado em texto/fundo pequeno sobre --cor-papel (14.5:1) */
+  --cor-vermelho-vinho-claro: #6b0311; /* hover do botão — ainda 11.6:1 sobre --cor-papel */
+  --cor-vermelho-acento: #eb3a4e;    /* --cor-vermelho-maquina clareado ~5% — versão que passa 4.5:1 (AA) como texto pequeno sobre --cor-preto-fundo; o tom original falha por uma margem mínima (4.03:1) */
+  --cor-madeira-mel: #a1794f;        /* piso e mesas do salão + mesa da tábua-hero */
+  --cor-madeira-mel-escura: #6b4f34;
+  --cor-logo-petroleo: #103337;      /* logotipo "BAJAS" na fachada — não é preto puro */
+  --cor-preto-puro: #000000;         /* só pra selo/etiqueta sobre foto onde precisa de opacidade total garantida — o resto do site usa --cor-preto-fundo */
+
+  --cor-texto-claro: #f4ede1;        /* texto sobre fundo escuro */
+  --cor-texto-claro-suave: #cfc4b4;
+  --cor-texto-escuro: #201a12;       /* texto sobre --cor-papel */
+  --cor-texto-escuro-suave: #5c5140;
+
+  --cor-foco: #f4ede1;               /* anel de foco — precisa contrastar em qualquer seção */
+
+  --cor-dourado-credito: #d4af37;    /* dourado da assinatura "website por" no rodapé — não é cor de marca do Bajas, é padrão da NSG Agency em todo site que ela assina (8,8:1 sobre --cor-preto-fundo-elevado, fundo do .rodape) */
+
+  /* ===== Tipografia =====
+     --fonte-logo existiu de 12/08/2026 até virar imagem no mesmo dia (Alex Brush → Kaushan Script → Lobster
+     foram tentativas de aproximar o logo real via fonte; o usuário depois mandou o arquivo real do logo —
+     ver imagens/logo-bajas.png — então o wordmark "Bajas" no header e no hero usa <img>, não fonte/token. */
+  --fonte-display: "Fraunces", ui-serif, Georgia, serif;
+  --fonte-texto: "Piazzolla", ui-serif, Georgia, serif;
+  --fonte-utilitaria: "Special Elite", "Courier New", monospace;
+  --fonte-numerica: "Courier Prime", "Courier New", monospace;
+
+  --fs-display-lg: clamp(2.75rem, 1.4rem + 6vw, 5.5rem);
+  --fs-display-md: clamp(2rem, 1.2rem + 4vw, 3.5rem);
+  --fs-display-sm: clamp(1.5rem, 1.1rem + 2vw, 2.25rem);
+  --fs-body-lg: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  --fs-body: clamp(1rem, 0.95rem + 0.3vw, 1.125rem);
+  --fs-caption: clamp(0.8rem, 0.78rem + 0.15vw, 0.875rem);
+  --fs-preco: clamp(1rem, 0.95rem + 0.3vw, 1.25rem);
+
+  --lh-display: 1.05;
+  --lh-body: 1.65;
+  --lh-caption: 1.4;
+
+  --peso-regular: 400;
+  --peso-medio: 500;
+  --peso-negrito: 700;
+  --peso-display: 600;
+
+  /* ===== Espaçamento (ritmo 4/8) ===== */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-6: 1.5rem;
+  --sp-8: 2rem;
+  --sp-12: 3rem;
+  --sp-16: 4rem;
+  --sp-24: 6rem;
+  --sp-32: 8rem;
+
+  /* ===== Layout ===== */
+  --largura-conteudo: 76rem;
+  --largura-leitura: 42rem;
+  --raio-card: 2px;
+  --raio-papel: 3px;
+
+  /* ===== Sombra ===== */
+  --sombra-card: 0 12px 32px -16px rgba(0, 0, 0, 0.55);
+  --sombra-papel: 0 24px 48px -20px rgba(20, 12, 4, 0.6);
+  --sombra-header: 0 8px 24px -12px rgba(0, 0, 0, 0.5);
+
+  /* ===== Motion (ver js/motion.js) ===== */
+  --easing-suave: cubic-bezier(0.22, 1, 0.36, 1);
+  --duracao-rapida: 200ms;
+  --duracao-media: 300ms;
+  --duracao-entrada: 700ms;
+
+  /* ===== Z-index ===== */
+  --z-base: 0;
+  --z-elevado: 10;
+  --z-header: 100;
+  --z-modal: 1000;
+}

@@ -1,0 +1,683 @@
+/** Componentes reutilizáveis: botões, cards, navegação, o "papel" do cardápio. */
+
+/* ===== Botão ===== */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-3) var(--sp-6);
+  min-height: 44px;
+  font-family: var(--fonte-utilitaria);
+  font-size: var(--fs-caption);
+  letter-spacing: 0.03em;
+  text-transform: lowercase;
+  background: var(--cor-vermelho-vinho); /* não --cor-vermelho-maquina: essa dupla falha AA (4.03:1) em texto deste tamanho */
+  color: var(--cor-papel);
+  border-radius: var(--raio-card);
+  transition: background var(--duracao-rapida) var(--easing-suave),
+              transform var(--duracao-rapida) var(--easing-suave);
+}
+
+.botao:hover,
+.botao:focus-visible {
+  background: var(--cor-vermelho-vinho-claro);
+}
+
+.botao:active {
+  transform: scale(0.97);
+}
+
+.botao--fantasma {
+  background: transparent;
+  color: var(--cor-texto-claro);
+  border: 1px solid currentColor;
+}
+
+.botao--fantasma:hover,
+.botao--fantasma:focus-visible {
+  background: rgba(244, 237, 225, 0.08);
+}
+
+/* ===== Header ===== */
+.header {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  z-index: var(--z-header);
+  padding-block: var(--sp-4);
+  background: transparent;
+  transition: background var(--duracao-media) var(--easing-suave),
+              box-shadow var(--duracao-media) var(--easing-suave),
+              padding-block var(--duracao-media) var(--easing-suave);
+}
+
+.header.header--solido {
+  background: var(--cor-preto-fundo-elevado);
+  box-shadow: var(--sombra-header);
+  padding-block: var(--sp-3);
+}
+
+.header__conteudo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-6);
+}
+
+.header__logo {
+  display: inline-flex;
+  line-height: 0; /* remove o espaço fantasma abaixo da img inline */
+}
+
+.header__logo img {
+  height: 2.5rem;
+  width: auto;
+}
+
+.header__nav {
+  display: none;
+  align-items: center;
+  gap: var(--sp-8);
+}
+
+.header__nav a {
+  font-family: var(--fonte-utilitaria);
+  font-size: var(--fs-caption);
+  color: var(--cor-texto-claro-suave);
+  transition: color var(--duracao-rapida) var(--easing-suave);
+}
+
+.header__nav a:hover,
+.header__nav a:focus-visible {
+  color: var(--cor-texto-claro);
+}
+
+@media (min-width: 900px) {
+  .header__nav { display: flex; }
+  .header__toggle { display: none; }
+}
+
+.header__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: var(--cor-texto-claro);
+}
+
+.header__toggle svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* ===== Menu mobile ===== */
+.menu-mobile {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-8);
+  padding: var(--sp-24) var(--sp-6) var(--sp-6);
+  background: var(--cor-preto-fundo-elevado);
+  transform: translateX(100%);
+  transition: transform var(--duracao-media) var(--easing-suave);
+}
+
+.menu-mobile[data-aberto="true"] {
+  transform: translateX(0);
+}
+
+.menu-mobile a {
+  font-family: var(--fonte-display);
+  font-size: calc(var(--fs-display-sm) * 0.85); /* levemente menor que --fs-display-sm (usado em h3) — só o menu mobile, sem mexer no token compartilhado */
+}
+
+.menu-mobile__fechar {
+  position: absolute;
+  top: var(--sp-4);
+  right: var(--sp-4);
+  width: 44px;
+  height: 44px;
+}
+
+/* ===== Card de prato (Destaques) ===== */
+.card-prato {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  min-width: 0; /* item de grid com 1fr assume min-width:auto por padrão — nomes de prato de
+                   tamanhos diferentes deixavam as 4 colunas com larguras desiguais e vazavam
+                   a página horizontalmente (ver .card-prato__nome/.card-prato__linha abaixo) */
+}
+
+.card-prato__figura {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--raio-card);
+  background: var(--cor-preto-fundo-elevado);
+}
+
+.card-prato__figura img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--duracao-media) var(--easing-suave);
+}
+
+.card-prato:hover .card-prato__figura img,
+.card-prato:focus-within .card-prato__figura img {
+  transform: scale(1.02);
+}
+
+.card-prato__linha {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-2);
+}
+
+.card-prato__nome {
+  font-family: var(--fonte-display);
+  font-size: var(--fs-body-lg);
+  min-width: 0; /* mesmo motivo do .card-prato — deixa o nome quebrar linha em vez de esticar a coluna */
+}
+
+.card-prato__gramatura {
+  font-family: var(--fonte-utilitaria);
+  font-size: var(--fs-caption);
+  color: var(--cor-texto-claro-suave);
+}
+
+.card-prato__preco {
+  font-family: var(--fonte-numerica);
+  font-style: italic;
+  font-size: var(--fs-preco);
+  font-variant-numeric: tabular-nums;
+}
+
+.card-prato__desc {
+  font-size: var(--fs-caption);
+  color: var(--cor-texto-claro-suave);
+  text-transform: lowercase;
+}
+
+/* ===== Faixa Bar ===== */
+.card-bar {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--raio-card);
+}
+
+.card-bar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-bar figcaption {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  padding: var(--sp-4);
+  background: linear-gradient(0deg, rgba(11, 10, 9, 0.85), transparent);
+  font-family: var(--fonte-utilitaria);
+  font-size: var(--fs-caption);
+}
+
+/* ===== O "papel" do cardápio — assinatura visual ===== */
+.pagina-cardapio {
+  background: var(--cor-papel);
+  color: var(--cor-texto-escuro);
+  border-radius: var(--raio-papel);
+  box-shadow: var(--sombra-papel);
+  transform: rotate(-0.5deg);
+}
+
+.pagina-cardapio__cabecalho {
+  padding: var(--sp-8) var(--sp-6) var(--sp-4);
+  border-bottom: 1px solid var(--cor-papel-sombra);
+}
+
+.pagina-cardapio__titulo {
+  font-family: var(--fonte-display);
+}
+
+.pagina-cardapio__titulo em {
+  font-weight: var(--peso-medio);
+}
+
+.pagina-cardapio__subtitulo {
+  margin-top: var(--sp-2);
+  font-family: var(--fonte-utilitaria);
+  font-size: var(--fs-caption);
+  color: var(--cor-vermelho-vinho);
+}
+
+.item-cardapio {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  column-gap: var(--sp-3);
+  padding-block: var(--sp-3);
+  border-bottom: 1px solid var(--cor-papel-sombra);
+}
+
+.item-cardapio:last-child {
+  border-bottom: none;
+}
+
+.item-cardapio__nome {
+  font-family: var(--fonte-display);
+  font-size: var(--fs-body-lg);
+}
+
+.item-cardapio__gramatura {
+  font-family: var(--fonte-utilitaria);
+  font-size: 0.75rem;
+  color: var(--cor-texto-escuro-suave);
+  margin-left: var(--sp-2);
+}
+
+.item-cardapio__preco {
+  font-family: var(--fonte-numerica);
+  font-style: italic;
+  font-size: var(--fs-preco);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.item-cardapio__desc {
+  grid-column: 1 / -1;
+  font-size: var(--fs-caption);
+  color: var(--cor-texto-escuro-suave);
+  text-transform: lowercase;
+  max-width: 100%;
+}
+
+/* ===== Filtro por categoria (cardapio.html) ===== */
+.filtros-categoria {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.filtro-categoria {
+  padding: var(--sp-2) var(--sp-4);
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--fonte-utilitaria);
+  font-size: var(--fs-caption);
+  color: var(--cor-texto-claro-suave);
+  border: 1px solid rgba(244, 237, 225, 0.25);
+  border-radius: 999px;
+  transition: background var(--duracao-rapida) var(--easing-suave),
+              color var(--duracao-rapida) var(--easing-suave),
+              border-color var(--duracao-rapida) var(--easing-suave);
+}
+
+.filtro-categoria:hover,
+.filtro-categoria:focus-visible {
+  border-color: var(--cor-texto-claro);
+  color: var(--cor-texto-claro);
+}
+
+.filtro-categoria[aria-pressed="true"] {
+  background: var(--cor-vermelho-vinho);
+  border-color: var(--cor-vermelho-vinho);
+  color: var(--cor-papel);
+}
+
+/* ===== Endereço copiável ===== */
+.endereco-copiavel {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-family: var(--fonte-utilitaria);
+  font-size: var(--fs-caption);
+}
+
+.endereco-copiavel__botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  position: relative; /* âncora do tooltip abaixo — nunca sobrescrever o ícone via textContent, ver main.js */
+}
+
+.endereco-copiavel__botao[data-estado]::after {
+  content: attr(data-estado);
+  position: absolute;
+  top: calc(100% + var(--sp-2));
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: var(--fs-caption);
+  color: var(--cor-texto-claro-suave);
+  background: var(--cor-preto-fundo-elevado);
+  padding: var(--sp-1) var(--sp-2);
+  border-radius: var(--raio-card);
+  box-shadow: var(--sombra-card);
+  z-index: var(--z-elevado);
+}
+
+.endereco-copiavel__botao[data-estado="copiado"]::after {
+  content: "endereço copiado";
+}
+
+.endereco-copiavel__botao[data-estado="erro"]::after {
+  content: "não foi possível copiar";
+}
+
+/* ===== Hero-capa: wordmark gigante no canto superior esquerdo (direção ENZO, ver referencias/) =====
+   Logo real do Bajas (imagens/logo-bajas.png, recorte transparente do arquivo que o usuário mandou
+   em 12/08/2026, gerado por ele no Pippit AI) — substitui a versão em fonte (Alex Brush/Kaushan
+   Script/Lobster foram só aproximações enquanto essa imagem não existia). */
+.hero__wordmark {
+  display: block;
+  line-height: 0;
+}
+
+.hero__wordmark img {
+  width: clamp(11rem, 5.5rem + 20vw, 26rem);
+  height: auto;
+  filter: drop-shadow(0 4px 24px rgba(0, 0, 0, 0.55));
+}
+
+.hero__subtitulo {
+  margin-top: var(--sp-2);
+  max-width: 24rem;
+  font-family: var(--fonte-utilitaria);
+  font-size: var(--fs-body);
+  letter-spacing: 0.35em; /* tracking largo — mesma linguagem do "STEAKHOUSE & BAR" da referência ENZO */
+  color: var(--cor-texto-claro-suave);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+
+/* Hero-capa: lockup (kicker + wordmark + subtítulo + ações) no canto superior esquerdo, fora da
+   área de comida/animação da foto — pedido do usuário em 12/08/2026 com print marcado à mão.
+   align-items/padding-top moram em secoes.css junto da regra base .hero: como secoes.css carrega
+   depois de componentes.css no <head>, uma sobrescrita de propriedade já usada por .hero (mesma
+   especificidade de classe única) só vence se estiver depois no cascade — ver comentário lá. */
+.hero--capa .hero__kicker {
+  /* .hero__kicker (secoes.css) é preta de propósito pra sobrepor a tábua clara da foto original;
+     no hero-capa o texto fica sobre a foto inteira, então precisa da mesma tratativa clara+sombra
+     do resto do conteúdo. */
+  color: var(--cor-texto-claro-suave);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+
+/* ===== Bloco de cor cheia (vinho) — split texto + colagem, direção ENZO ===== */
+.bloco-cor-cheia {
+  background: var(--cor-vermelho-vinho);
+  color: var(--cor-papel);
+}
+
+.bloco-cor-cheia .kicker {
+  color: var(--cor-papel);
+  opacity: 0.75;
+}
+
+.bloco-cor-cheia__grade {
+  display: grid;
+  gap: var(--sp-12);
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .bloco-cor-cheia__grade {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.bloco-cor-cheia__link {
+  display: inline-block;
+  margin-top: var(--sp-6);
+  font-family: var(--fonte-utilitaria);
+  font-size: var(--fs-caption);
+  letter-spacing: 0.03em;
+  color: var(--cor-papel);
+  border-bottom: 1px solid rgba(255, 243, 221, 0.4);
+  transition: border-color var(--duracao-rapida) var(--easing-suave);
+}
+
+.bloco-cor-cheia__link:hover,
+.bloco-cor-cheia__link:focus-visible {
+  border-color: var(--cor-papel);
+}
+
+/* ===== Colagem em cruz — 4 fotos ao redor de um vão central, direção ENZO ===== */
+.colagem-cruz {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-3);
+  aspect-ratio: 1 / 1;
+}
+
+.colagem-cruz__item {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: var(--raio-card);
+}
+
+.colagem-cruz__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--duracao-media) var(--easing-suave);
+}
+
+.colagem-cruz__item:hover img {
+  transform: scale(1.04);
+}
+
+.colagem-cruz__item--norte { grid-column: 2; grid-row: 1; }
+.colagem-cruz__item--oeste { grid-column: 1; grid-row: 2; }
+.colagem-cruz__item--leste { grid-column: 3; grid-row: 2; }
+.colagem-cruz__item--sul { grid-column: 2; grid-row: 3; }
+
+/* ===== Cartão de categoria do cardápio ===== */
+.cartao-categoria {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 22rem;
+  padding: var(--sp-6);
+  overflow: hidden;
+  border-radius: var(--raio-card);
+  isolation: isolate;
+}
+
+.cartao-categoria__figura {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.cartao-categoria__figura img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--duracao-media) var(--easing-suave);
+}
+
+.cartao-categoria:hover .cartao-categoria__figura img,
+.cartao-categoria:focus-visible .cartao-categoria__figura img {
+  transform: scale(1.03);
+}
+
+.cartao-categoria::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(0deg, rgba(11, 10, 9, 0.85) 5%, rgba(11, 10, 9, 0.1) 65%);
+}
+
+.cartao-categoria__nome {
+  font-family: var(--fonte-display);
+  font-style: italic;
+  font-size: var(--fs-display-sm);
+  color: var(--cor-texto-claro);
+}
+
+.cartao-categoria__link {
+  display: block;
+  margin-top: var(--sp-2);
+  font-family: var(--fonte-utilitaria);
+  font-size: var(--fs-caption);
+  color: var(--cor-texto-claro-suave);
+}
+
+/* ===== Faixa de cor cheia, texto centralizado (teaser de seção) ===== */
+.faixa-vermelha {
+  background: var(--cor-vermelho-vinho);
+  color: var(--cor-papel);
+  text-align: center;
+}
+
+.faixa-vermelha .kicker {
+  color: var(--cor-papel);
+  opacity: 0.75;
+}
+
+.faixa-vermelha__conteudo {
+  max-width: var(--largura-leitura);
+  margin-inline: auto;
+}
+
+.faixa-vermelha p {
+  margin-inline: auto;
+  color: rgba(255, 243, 221, 0.85);
+}
+
+.faixa-vermelha .botao--fantasma {
+  margin-top: var(--sp-8);
+  border-color: var(--cor-papel);
+  color: var(--cor-papel);
+}
+
+.faixa-vermelha .botao--fantasma:hover,
+.faixa-vermelha .botao--fantasma:focus-visible {
+  background: rgba(255, 243, 221, 0.12);
+}
+
+/* ===== Seção clara (papel) — alterna o ritmo escuro/claro do scroll, direção ENZO =====
+   .secao-clara :focus-visible já existia em base.css antes desta seção ser usada. */
+.secao-clara {
+  background: var(--cor-papel);
+  color: var(--cor-texto-escuro);
+}
+
+.secao-clara .kicker {
+  color: var(--cor-vermelho-vinho); /* --cor-vermelho-acento é calibrado pro fundo escuro; sobre --cor-papel, --cor-vermelho-vinho já tem 14.5:1 (ver tokens.css) */
+}
+
+.secao-clara .botao--fantasma {
+  color: var(--cor-texto-escuro);
+}
+
+.secao-clara .botao--fantasma:hover,
+.secao-clara .botao--fantasma:focus-visible {
+  background: rgba(32, 26, 18, 0.06);
+}
+
+/* ===== Card de foto com legenda (Ambiente & Eventos) ===== */
+.card-foto-legenda {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--raio-card);
+}
+
+.card-foto-legenda img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-foto-legenda figcaption {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  padding: var(--sp-4);
+  background: linear-gradient(0deg, rgba(11, 10, 9, 0.8), transparent);
+  color: var(--cor-texto-claro);
+  font-family: var(--fonte-utilitaria);
+  font-size: var(--fs-caption);
+}
+
+/* ===== Selo de avaliação (4,8 ★ Google) ===== */
+.selo-avaliacao {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-family: var(--fonte-utilitaria);
+  font-size: var(--fs-caption);
+  letter-spacing: 0.03em;
+}
+
+.selo-avaliacao__estrela {
+  color: var(--cor-vermelho-vinho);
+}
+
+/* ===== Depoimento ===== */
+.card-depoimento {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  padding: var(--sp-8) var(--sp-6);
+  background: var(--cor-papel-sombra);
+  border-radius: var(--raio-card);
+}
+
+.card-depoimento__texto {
+  font-family: var(--fonte-texto);
+  font-size: var(--fs-body-lg);
+  font-style: italic;
+}
+
+.card-depoimento__autor {
+  font-family: var(--fonte-utilitaria);
+  font-size: var(--fs-caption);
+  color: var(--cor-texto-escuro-suave);
+}
+
+.card-depoimento__autor strong {
+  display: block;
+  font-family: var(--fonte-display);
+  font-style: normal;
+  font-size: var(--fs-body);
+  color: var(--cor-texto-escuro);
+}
+
+/* ===== Tagline grande do rodapé ===== */
+.rodape__tagline {
+  margin-bottom: var(--sp-12);
+  font-family: var(--fonte-display);
+  font-style: italic;
+  font-size: var(--fs-display-md);
+  color: var(--cor-texto-claro);
+  max-width: 24rem;
+}
+
+/* ===== Aviso de origem de imagem (visível só em dev, ver main.js) ===== */
+.aviso-origem {
+  position: absolute;
+  top: var(--sp-2);
+  left: var(--sp-2);
+  z-index: var(--z-elevado);
+  padding: 0.2em 0.5em;
+  font-family: var(--fonte-utilitaria);
+  font-size: 0.65rem;
+  background: rgba(11, 10, 9, 0.75);
+  color: var(--cor-vermelho-acento);
+  border-radius: var(--raio-card);
+}

@@ -1,0 +1,6 @@
+# Imagens de referência baixadas do Dribbble (case ENZO/Brickclay) — uso interno de design apenas,
+# propriedade de terceiros, nunca publicadas no site nem redistribuídas. Ver referencias/README.md.
+referencias/enzo-restaurant-dribbble/*.png
+
+# Estado local do Claude Code, não é conteúdo do projeto.
+.claude/

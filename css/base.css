@@ -1,0 +1,104 @@
+/** Tipografia base, container e utilitários compartilhados entre seções. */
+
+body {
+  background: var(--cor-preto-fundo);
+  color: var(--cor-texto-claro);
+  font-family: var(--fonte-texto);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+
+h1, h2, h3 {
+  font-family: var(--fonte-display);
+  font-weight: var(--peso-display);
+  line-height: var(--lh-display);
+  text-wrap: balance;
+}
+
+h1 { font-size: var(--fs-display-lg); }
+h2 { font-size: var(--fs-display-md); }
+h3 { font-size: var(--fs-display-sm); }
+
+p {
+  max-width: var(--largura-leitura);
+}
+
+em, i {
+  font-style: italic;
+}
+
+/* Foco visível em qualquer fundo (claro ou escuro) — desenho próprio, não depende do outline nativo do navegador. */
+:focus-visible {
+  outline: 3px solid var(--cor-foco);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.secao-clara :focus-visible {
+  outline-color: var(--cor-texto-escuro);
+}
+
+.container {
+  width: min(100% - 2 * var(--sp-6), var(--largura-conteudo));
+  margin-inline: auto;
+}
+
+@media (min-width: 768px) {
+  .container {
+    width: min(100% - 2 * var(--sp-12), var(--largura-conteudo));
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.pular-para-conteudo {
+  position: absolute;
+  top: -100%;
+  left: var(--sp-4);
+  z-index: var(--z-modal);
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--cor-papel);
+  color: var(--cor-texto-escuro);
+  font-family: var(--fonte-utilitaria);
+  font-size: var(--fs-caption);
+  border-radius: var(--raio-card);
+  transition: top var(--duracao-rapida) var(--easing-suave);
+}
+
+.pular-para-conteudo:focus {
+  top: var(--sp-4);
+}
+
+.kicker {
+  font-family: var(--fonte-utilitaria);
+  font-size: var(--fs-caption);
+  letter-spacing: 0.02em;
+  color: var(--cor-vermelho-acento); /* --cor-vermelho-maquina falha AA (4.03:1) em texto pequeno sobre --cor-preto-fundo */
+}
+
+/* Estado inicial da sequência orquestrada do hero — js/motion.js anima pra opacity:1 no load.
+   Sem JS (ver <noscript> no body), fica visível: motion nunca pode ser a única forma de ver o conteúdo. */
+.js-revela-inicial {
+  opacity: 0;
+}
+
+/* Nota de dado pendente — discreta de propósito: precisa ser lida como "isso ainda
+   não foi confirmado", não como um erro de formulário (por isso sem caixa/borda). */
+.marcador-falta {
+  font-style: italic;
+  color: var(--cor-texto-claro-suave);
+}
+
+.secao-clara .marcador-falta {
+  color: var(--cor-texto-escuro-suave);
+}
